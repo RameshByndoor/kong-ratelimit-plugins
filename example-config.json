@@ -1,0 +1,30 @@
+{
+  "_comment": "Example configuration with Redis",
+  "name": "header-rate-limit-v2",
+  "config": {
+    "resource_header": "resource-header",
+    "user_header": "user-header",
+    "redis_host": "127.0.0.1",
+    "redis_port": 6379,
+    "redis_timeout": 2000,
+    "redis_database": 0,
+    "limits": {
+      "pagevisit:user1": {
+        "limit": 100,
+        "window_size": 60,
+        "window_type": "sliding"
+      },
+      "pagevisit:user2": {
+        "limit": 200,
+        "window_size": 60,
+        "window_type": "sliding"
+      },
+      "scorecheck:user1": {
+        "limit": 200,
+        "window_size": 60,
+        "window_type": "sliding"
+      }
+    }
+  }
+}
+
